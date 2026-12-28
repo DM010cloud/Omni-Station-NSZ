@@ -46,6 +46,9 @@ bool OffsetVfsFile::IsWritable() const {
 bool OffsetVfsFile::IsReadable() const {
     return file->IsReadable();
 }
+bool OffsetVfsFile::HasDecryptedSections() const {
+    return file->HasDecryptedSections();
+}
 
 std::size_t OffsetVfsFile::Read(u8* data, std::size_t length, std::size_t r_offset) const {
     return file->Read(data, TrimToFit(length, r_offset), offset + r_offset);
