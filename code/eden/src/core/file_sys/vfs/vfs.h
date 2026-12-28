@@ -50,6 +50,10 @@ public:
 
     // Return whether or not the user has read permissions on this filesystem.
     virtual bool IsReadable() const;
+// Returns true if this file serves NCA body data that is already decrypted (e.g. NCZ).
+virtual bool HasDecryptedSections() const {
+    return false;
+}
     // Return whether or not the user has write permission on this filesystem.
     virtual bool IsWritable() const;
 
