@@ -50,10 +50,6 @@ public:
 
     // Return whether or not the user has read permissions on this filesystem.
     virtual bool IsReadable() const;
-// Returns true if this file serves NCA body data that is already decrypted (e.g. NCZ).
-virtual bool HasDecryptedSections() const {
-    return false;
-}
     // Return whether or not the user has write permission on this filesystem.
     virtual bool IsWritable() const;
 
@@ -115,6 +111,10 @@ public:
     virtual bool IsWritable() const = 0;
     // Returns whether or not the file can be read from.
     virtual bool IsReadable() const = 0;
+// Returns true if this file serves NCA body data that is already decrypted (e.g. NCZ).
+virtual bool HasDecryptedSections() const {
+    return false;
+}
 
     // The primary method of reading from the file. Reads length bytes into data starting at offset
     // into file. Returns number of bytes successfully read.
